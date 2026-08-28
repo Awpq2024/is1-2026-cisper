@@ -1,0 +1,481 @@
+openapi: 3.0.3
+
+info:
+  title: CISPER API
+  description: >
+    API REST para la gestión de inventario y procesamiento de lecturas
+    RAIN RFID del sistema CISPER.
+  version: 0.1.0
+
+servers:
+  - url: http://localhost:3000
+    description: Servidor local de desarrollo
+
+tags:
+  - name: Autenticación
+    description: Operaciones de autenticación
+  - name: Productos
+    description: Gestión de productos
+  - name: Activos
+    description: Gestión de activos
+  - name: Tags RFID
+    description: Gestión de etiquetas RFID
+  - name: Lecturas RFID
+    description: Recepción y consulta de lecturas RFID
+  - name: Lectores
+    description: Gestión de lectores RFID
+  - name: Movimientos
+    description: Consulta de movimientos de inventario
+
+paths:
+
+  /api/v1/auth/login:
+    post:
+      tags:
+        - Autenticación
+      summary: Autenticar usuario
+      operationId: login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Autenticación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+        '401':
+          description: Credenciales inválidas
+
+  /api/v1/productos:
+    get:
+      tags:
+        - Productos
+      summary: Listar productos
+      operationId: listarProductos
+      responses:
+        '200':
+          description: Lista de productos
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Producto'
+
+    post:
+      tags:
+        - Productos
+      summary: Registrar producto
+      operationId: registrarProducto
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductoRequest'
+      responses:
+        '201':
+          description: Producto registrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Producto'
+        '400':
+          description: Datos inválidos
+
+  /api/v1/activos:
+    get:
+      tags:
+        - Activos
+      summary: Listar activos
+      operationId: listarActivos
+      responses:
+        '200':
+          description: Lista de activos
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Activo'
+
+    post:
+      tags:
+        - Activos
+      summary: Registrar activo
+      operationId: registrarActivo
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ActivoRequest'
+      responses:
+        '201':
+          description: Activo registrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Activo'
+        '400':
+          description: Datos inválidos
+
+  /api/v1/tags:
+    get:
+      tags:
+        - Tags RFID
+      summary: Listar etiquetas RFID
+      operationId: listarTags
+      responses:
+        '200':
+          description: Lista de etiquetas RFID
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TagRFID'
+
+    post:
+      tags:
+        - Tags RFID
+      summary: Registrar etiqueta RFID
+      operationId: registrarTag
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TagRFIDRequest'
+      responses:
+        '201':
+          description: Etiqueta RFID registrada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TagRFID'
+        '400':
+          description: Datos inválidos
+
+  /api/v1/lecturas:
+    get:
+      tags:
+        - Lecturas RFID
+      summary: Consultar lecturas RFID
+      operationId: listarLecturas
+      responses:
+        '200':
+          description: Lista de lecturas RFID
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/LecturaRFID'
+
+    post:
+      tags:
+        - Lecturas RFID
+      summary: Registrar una lectura RFID
+      description: >
+        Recibe una lectura generada por un lector RFID.
+        La definición del conjunto mínimo obligatorio de datos
+        queda pendiente de validación como deuda de especificación.
+      operationId: registrarLectura
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LecturaRFIDRequest'
+      responses:
+        '201':
+          description: Lectura registrada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LecturaRFID'
+        '400':
+          description: Datos de lectura inválidos
+        '404':
+          description: Lector o etiqueta no encontrados
+
+  /api/v1/lectores:
+    get:
+      tags:
+        - Lectores RFID
+      summary: Listar lectores RFID
+      operationId: listarLectores
+      responses:
+        '200':
+          description: Lista de lectores
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/LectorRFID'
+
+    post:
+      tags:
+        - Lectores RFID
+      summary: Registrar lector RFID
+      operationId: registrarLector
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LectorRFIDRequest'
+      responses:
+        '201':
+          description: Lector RFID registrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LectorRFID'
+        '400':
+          description: Datos inválidos
+
+  /api/v1/movimientos:
+    get:
+      tags:
+        - Movimientos
+      summary: Consultar movimientos de inventario
+      operationId: listarMovimientos
+      responses:
+        '200':
+          description: Lista de movimientos
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Movimiento'
+
+components:
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Autenticación mediante token JWT.
+
+  schemas:
+
+    LoginRequest:
+      type: object
+      required:
+        - correo
+        - password
+      properties:
+        correo:
+          type: string
+          format: email
+          example: usuario@cisper.com
+        password:
+          type: string
+          format: password
+          example: "********"
+
+    LoginResponse:
+      type: object
+      properties:
+        token:
+          type: string
+          example: eyJhbGciOiJIUzI1NiIs...
+        usuario:
+          $ref: '#/components/schemas/Usuario'
+
+    Usuario:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        nombre:
+          type: string
+          example: Juan Pérez
+        correo:
+          type: string
+          format: email
+          example: juan@cisper.com
+        rol:
+          type: string
+          example: operador
+        estado:
+          type: string
+          example: activo
+
+    ProductoRequest:
+      type: object
+      required:
+        - codigo
+        - nombre
+      properties:
+        codigo:
+          type: string
+          example: PROD-001
+        nombre:
+          type: string
+          example: Producto RFID
+        descripcion:
+          type: string
+          example: Producto para inventario RFID
+
+    Producto:
+      allOf:
+        - $ref: '#/components/schemas/ProductoRequest'
+        - type: object
+          properties:
+            id:
+              type: integer
+              example: 1
+
+    ActivoRequest:
+      type: object
+      required:
+        - productoId
+        - codigoInterno
+      properties:
+        productoId:
+          type: integer
+          example: 1
+        codigoInterno:
+          type: string
+          example: ACT-001
+        ubicacion:
+          type: string
+          example: Almacén A
+        estado:
+          type: string
+          example: disponible
+
+    Activo:
+      allOf:
+        - $ref: '#/components/schemas/ActivoRequest'
+        - type: object
+          properties:
+            id:
+              type: integer
+              example: 1
+
+    TagRFIDRequest:
+      type: object
+      required:
+        - epc
+        - activoId
+      properties:
+        epc:
+          type: string
+          description: Identificador EPC de la etiqueta RFID.
+          example: 300833B2DDD9014000000001
+        activoId:
+          type: integer
+          example: 1
+
+    TagRFID:
+      allOf:
+        - $ref: '#/components/schemas/TagRFIDRequest'
+        - type: object
+          properties:
+            id:
+              type: integer
+              example: 1
+            estado:
+              type: string
+              example: activo
+
+    LecturaRFIDRequest:
+      type: object
+      required:
+        - epc
+      properties:
+        epc:
+          type: string
+          description: Identificador EPC de la etiqueta RFID.
+          example: 300833B2DDD9014000000001
+        lectorId:
+          type: integer
+          description: Identificador del lector que generó la lectura.
+          example: 1
+        fechaHora:
+          type: string
+          format: date-time
+          description: Fecha y hora de la lectura.
+          example: "2026-08-27T10:30:00Z"
+        ubicacion:
+          type: string
+          description: Ubicación donde se produjo la lectura.
+          example: Almacén A
+        rssi:
+          type: number
+          format: float
+          description: Intensidad de señal recibida.
+          example: -52.5
+
+    LecturaRFID:
+      allOf:
+        - $ref: '#/components/schemas/LecturaRFIDRequest'
+        - type: object
+          properties:
+            id:
+              type: integer
+              example: 1
+
+    LectorRFIDRequest:
+      type: object
+      required:
+        - nombre
+        - fabricante
+      properties:
+        nombre:
+          type: string
+          example: Lector Principal
+        fabricante:
+          type: string
+          example: Fabricante RFID
+        modelo:
+          type: string
+          example: Modelo X
+        ubicacion:
+          type: string
+          example: Almacén A
+
+    LectorRFID:
+      allOf:
+        - $ref: '#/components/schemas/LectorRFIDRequest'
+        - type: object
+          properties:
+            id:
+              type: integer
+              example: 1
+            estado:
+              type: string
+              example: activo
+
+    Movimiento:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        activoId:
+          type: integer
+          example: 1
+        ubicacionAnterior:
+          type: string
+          example: Almacén A
+        ubicacionNueva:
+          type: string
+          example: Almacén B
+        fechaHora:
+          type: string
+          format: date-time
+          example: "2026-08-27T10:35:00Z"
