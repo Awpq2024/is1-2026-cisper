@@ -29,50 +29,9 @@ Supervisa el estado del inventario y consulta la trazabilidad de los activos.
 Dispositivo RFID
 Genera las lecturas de las etiquetas RFID que serán procesadas por la plataforma.
 
-4. Arquitectura general
-CISPER utilizará inicialmente una arquitectura basada en capas y servicios separados por responsabilidad.
-                 ┌─────────────────────┐
-                  │       Usuario       │
-                  │    Navegador Web    │
-                  └──────────┬──────────┘
-                             │ HTTPS
-                             ▼
-                  ┌─────────────────────┐
-                  │      Frontend       │
-                  │    Aplicación Web   │
-                  └──────────┬──────────┘
-                             │ REST/HTTPS
-                             ▼
-                  ┌─────────────────────┐
-                  │       API REST      │
-                  │  Backend CISPER     │
-                  └──────────┬──────────┘
-                             │
-             ┌───────────────┼────────────────┐
-             │               │                │
-             ▼               ▼                ▼
-      ┌────────────┐  ┌─────────────┐  ┌────────────┐
-      │ Inventario │  │ Servicio RFID│  │  Usuarios  │
-      └──────┬─────┘  └──────┬──────┘  └────────────┘
-             │               │
-             └───────┬───────┘
-                     ▼
-             ┌───────────────┐
-             │  Base de datos│
-             └───────────────┘
-                     ▲
-                     │
-             ┌───────┴───────┐
-             │ Adaptador RFID│
-             └───────┬───────┘
-                     ▲
-                     │
-             ┌───────┴───────┐
-             │ Lector RFID   │
-             └───────────────┘
 
-5. Módulos principales
-5.1. Frontend Web
+4. Módulos principales
+4.1. Frontend Web
 Proporcionará la interfaz para que los usuarios puedan:
 Iniciar sesión.
 Consultar inventario.
@@ -80,7 +39,7 @@ Gestionar productos y activos.
 Consultar lecturas.
 Consultar movimientos.
 Revisar la trazabilidad.
-5.2. API REST
+4.2. API REST
 Será el punto de comunicación entre el frontend y el backend.
 Sus responsabilidades principales serán:
 Recibir solicitudes.
@@ -88,27 +47,27 @@ Validar datos.
 Gestionar autenticación y autorización.
 Invocar la lógica de negocio.
 Retornar respuestas al cliente.
-5.3. Módulo de Inventario
+4.3. Módulo de Inventario
 Gestionará:
 Productos.
 Activos.
 Ubicaciones.
 Estados.
 Movimientos.
-5.4. Módulo RFID
+4.4. Módulo RFID
 Gestionará:
 Lecturas RFID.
 Identificadores EPC.
 Lectores.
 Validación de lecturas.
 Procesamiento de eventos.
-5.5. Módulo de Usuarios
+4.5. Módulo de Usuarios
 Gestionará:
 Usuarios.
 Roles.
 Autenticación.
 Autorización.
-5.6. Persistencia
+4.6. Persistencia
 Almacenará la información de:
 Usuarios.
 Productos.
@@ -118,7 +77,7 @@ Lectores.
 Lecturas.
 Movimientos.
 
-6. Flujo principal de lectura RFID
+5. Flujo principal de lectura RFID
 El flujo arquitectónico inicial será:
 Lector RFID
      │
@@ -148,7 +107,7 @@ Base de datos
 
 El endpoint POST /api/v1/lecturas constituye la interfaz inicial propuesta para recibir las lecturas generadas por los dispositivos RFID.
 
-7. API REST inicial
+6. API REST inicial
 La API utilizará el prefijo:
 /api/v1
 
@@ -195,7 +154,7 @@ Consultar movimientos
 
 Estos endpoints representan la propuesta inicial y podrán modificarse conforme evolucione la especificación.
 
-8. Requisitos arquitectónicos iniciales
+7. Requisitos arquitectónicos iniciales
 RA-01 — API REST
 El sistema deberá exponer sus principales operaciones mediante una API REST.
 RA-02 — Comunicación segura
@@ -209,7 +168,7 @@ Las lecturas relevantes deberán conservar información suficiente para reconstr
 RA-06 — Interoperabilidad RFID
 La arquitectura deberá evitar que la lógica de negocio dependa directamente de un fabricante específico de lectores.
 
-9. Stack tecnológico inicial
+8. Stack tecnológico inicial
 El stack propuesto para el proyecto es:
 Capa
 Tecnología
@@ -232,7 +191,7 @@ GitHub Projects
 
 Este stack constituye una propuesta inicial y podrá ser ajustado por el equipo mediante una decisión arquitectónica registrada.
 
-10. Modelo de datos inicial
+09. Modelo de datos inicial
 Las principales entidades identificadas son:
 Usuario
    │
@@ -294,7 +253,7 @@ ubicación anterior
 ubicación nueva
 fecha y hora
 
-11. Seguridad inicial
+10. Seguridad inicial
 La arquitectura contempla inicialmente:
 Comunicación mediante HTTPS.
 Autenticación de usuarios.
@@ -305,7 +264,7 @@ Control de acceso a endpoints.
 Registro de operaciones relevantes.
 Los detalles de seguridad podrán ampliarse durante las siguientes semanas.
 
-12. Deuda de especificación
+11. Deuda de especificación
 Se identifica una deuda de especificación relacionada con el endpoint:
 POST /api/v1/lecturas
 
@@ -316,7 +275,7 @@ Dirigida a: [Nombre del docente / responsable de requisitos]
 Estado: Pendiente de confirmación.
 Esta deuda deberá resolverse antes de establecer definitivamente el contrato OpenAPI del endpoint.
 
-13. Decisiones arquitectónicas iniciales
+12. Decisiones arquitectónicas iniciales
 DA-01 — API REST
 Se utilizará REST como mecanismo principal de comunicación entre clientes y backend debido a su interoperabilidad y facilidad de integración.
 DA-02 — PostgreSQL
@@ -326,7 +285,7 @@ Se incorporará una capa de adaptación para evitar que el núcleo del sistema d
 DA-04 — OpenAPI
 La API será especificada mediante OpenAPI para establecer un contrato explícito entre los consumidores y el backend.
 
-14. Riesgos iniciales
+13. Riesgos iniciales
 ID
 Riesgo
 Impacto
@@ -353,7 +312,7 @@ Alto
 Resolver la deuda de especificación
 
 
-15. Estado de la arquitectura
+14. Estado de la arquitectura
 Esta versión corresponde a la línea base arquitectónica v0.1 del proyecto.
 La arquitectura se considera inicial y podrá evolucionar durante las siguientes semanas conforme se validen:
 Requisitos.
