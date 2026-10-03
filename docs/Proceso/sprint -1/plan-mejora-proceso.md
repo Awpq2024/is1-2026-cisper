@@ -1,35 +1,39 @@
-# Plan de Mejora de Proceso — Cierre Sprint 1 (Semana 7)
+# Plan de Mejora de Proceso - Semana 7
 
 **Proyecto:** CISPER (`is1-2026-cisper`)  
-**Curso:** Ingeniería de Software I (IS1-2026)
+**Entrada:** cierre de Sprint 1 y Sprint Retrospective  
 
-## 1. Evidencias que originan las mejoras
+## 1. Fricciones y cuellos de botella que originan el plan
 
-### E-01 — Espera en revisión de Pull Request
-El PR #2 permaneció aproximadamente **26 horas (1.08 días)** antes de recibir su primer comentario de revisión, superando el acuerdo del equipo de realizar la primera revisión dentro de 24 horas.
+### CB-01 - Demora en primera revision de Pull Request
+- Evidencia: el PR #2 recibio su primer comentario aproximadamente 26 horas despues de su apertura.
+- Espera observada: **26 h = 1.08 dias**.
+- Acuerdo afectado: primera revision dentro de 24 horas.
+- Clasificacion: **transferencia entre personas**.
 
-**Clasificación:** transferencia entre personas.
+### FR-02 - Falta de historial suficiente de tiempos por columna
+- Evidencia: el material de Sprint 1 no conserva un historial completo para calcular de forma auditable el tiempo de permanencia de todos los elementos en cada columna.
+- Tratamiento: no se inventan dias de espera. La ausencia de historial se registra como **friccion de herramienta**.
 
-### E-02 — Fricción de herramientas
-Durante la Semana 6 se registraron problemas para ejecutar pruebas/análisis por falta de una configuración local uniforme de variables de entorno, incluyendo `SONAR_TOKEN`.
+### FR-03 - Ambiguedad de requisitos antes de desarrollo
+- Evidencia: el Issue #12 mantuvo dudas sobre los atributos `rssi` y `ubicacion` del payload RFID.
+- Tratamiento: reforzar la puerta DoR para que una historia no pase a `Listo` mientras conserve deuda de especificacion sin supuesto temporal documentado.
 
-**Clasificación:** fricción de herramientas.
+## 2. Contraste de acciones de la Semana 6
 
-### E-03 — Ambigüedad en la preparación del trabajo
-El Issue #12 presentó una duda sobre los atributos del payload RFID, especialmente `rssi` y `ubicacion`, lo que mostró la necesidad de registrar mejor las decisiones y supuestos antes de pasar un elemento a desarrollo.
+| Accion Semana 6 | Estado al cierre | Evidencia / causa |
+|---|---|---|
+| Alertas de PR sin revision a las 12 h en Discord | No verificada como implementada | No se dispone de evidencia de automatizacion/configuracion en el material entregado; se mantiene como accion del Sprint 2. |
+| Estandarizar `.env.example` para Jest/SonarCloud | No verificada como implementada | No se dispone de commit verificable en el material entregado; se programa para Semana 8. |
 
-**Clasificación:** proceso / Definition of Ready.
+## 3. Acciones de mejora
 
-## 2. Acciones de mejora
+| ID | Accion | Friccion / evidencia | Responsable | Entrada | Indicador de verificacion |
+|---|---|---|---|---|---|
+| AM-01 | Implementar alerta temprana y regla de revision de PR | PR #2 espero 26 h antes del primer comentario | Axel Wilber Pari Quispe | Sprint 2 | Al menos 90 % de PR reciben primer comentario en menos de 24 h. |
+| AM-02 | Estandarizar `.env.example` y documentar ejecucion de Jest/SonarCloud | Configuracion local no uniforme y falta de evidencia verificable de la accion previa | Eddy Jeanpierre Mamani Gonzales | Semana 8 | Los 4 integrantes ejecutan pruebas y analisis siguiendo solo la documentacion del repositorio. |
+| AM-03 | Reforzar la puerta DoR para historias RFID | Issue #12 presento dudas de `rssi` y `ubicacion` antes de completar preparacion | Dharien Anthony Llanos Quispe | Sprint 2 | 100 % de elementos que pasan a `Listo` tienen criterios verificables y, si existe deuda, registran que falta, destinatario y supuesto temporal. |
 
-| Acción | Cuello de botella / fricción y evidencia | Responsable | Entrada | Indicador de verificación |
-|---|---|---|---|---|
-| **AM-01: alerta temprana para PR sin revisión** | PR #2 esperó 26 h para su primera revisión. | Axel Wilber Pari Quispe | Sprint 2 | Al menos 90 % de los PR reciben primer comentario en menos de 24 h. |
-| **AM-02: estandarizar configuración local** | Fallas de ejecución por variables de entorno no configuradas de forma uniforme. | Eddy Jeanpierre Mamani Gonzales | Semana 8 | Todos los integrantes pueden ejecutar pruebas y análisis siguiendo `.env.example` y la guía del repositorio sin configuración adicional no documentada. |
-| **AM-03: reforzar la puerta DoR para historias RFID** | Ambigüedad del Issue #12 sobre campos del payload. | Dharien Anthony Llanos Quispe | Sprint 2 | 100 % de los elementos que pasan a `Listo` tienen criterios verificables y, si existe deuda de especificación, registran qué falta, destinatario y supuesto temporal. |
+## 4. Seguimiento
 
-## 3. Seguimiento
-
-Las acciones deberán registrarse también como elementos visibles en GitHub Projects, con responsable asignado. Su cumplimiento se revisará con los indicadores definidos arriba.
-
-Si el tablero no conserva historial suficiente para calcular días de espera por columna, esa ausencia deberá registrarse como fricción de herramienta y como evidencia a corregir para el siguiente sprint.
+Cada accion se registra como elemento visible en GitHub Projects con responsable individual. En la revision correspondiente se comparara el valor del indicador con la meta declarada. Una accion sin indicador no se considera mejora verificable.
