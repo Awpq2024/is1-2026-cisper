@@ -1,47 +1,41 @@
-# Sprint Retrospective — Sprint 1 (Semana 7)
+# Sprint Retrospective - Sprint 1 (Semana 7)
 
 **Proyecto:** CISPER (`is1-2026-cisper`)  
-**Equipo:** Dharien Llanos, Luis Huacca, Eddy Mamani y Axel Pari.
+**Equipo:** Dharien Llanos, Luis Huacca, Eddy Mamani, Axel Pari  
 
-> Este contenido sirve para construir el tablero en Miro y luego exportarlo para publicarlo en `/docs/proceso`.
+## 1. Observaciones con evidencia por integrante
 
-## 1. Observaciones por integrante
-
-| Integrante | Elemento inspeccionado | Observación con evidencia |
+| Integrante | Elemento inspeccionado | Observacion con evidencia |
 |---|---|---|
-| Dharien Anthony Llanos Quispe | Procesos / Interacciones | El PR #2 tardó aproximadamente 26 horas en recibir su primer comentario, superando el acuerdo de revisión dentro de 24 horas. |
-| Luis Fabrizio Huacca Huarzaya | Herramientas | La ejecución de pruebas/análisis se vio afectada por diferencias en la configuración local de variables de entorno, incluyendo `SONAR_TOKEN`. |
-| Eddy Jeanpierre Mamani Gonzales | Procesos / DoR | El Issue #12 mantuvo una ambigüedad sobre los campos `rssi` y `ubicacion` del payload RFID, mostrando que la preparación del elemento debía quedar mejor documentada antes de desarrollo. |
-| Axel Wilber Pari Quispe | Definition of Done | En el corte de medio sprint solo #10 y #11 se contabilizaron en la velocidad porque cumplían el DoD; #12 y #13 no sumaron puntos mientras seguían incompletos. |
+| Dharien Anthony Llanos Quispe | Procesos | El Issue #12 mantuvo ambiguedad sobre `rssi` y `ubicacion`, mostrando que la preparacion debe cerrarse antes de pasar a `Listo`. |
+| Luis Fabrizio Huacca Huarzaya | Definicion de Terminado | Solo #10 y #11 sumaron puntos al cierre porque cumplian el DoD; #12 y #13 quedaron fuera de la velocidad. |
+| Eddy Jeanpierre Mamani Gonzales | Herramientas | La configuracion de variables de entorno para Jest/SonarCloud no estaba estandarizada y la accion de `.env.example` no quedo verificada como implementada. |
+| Axel Wilber Pari Quispe | Interacciones | El PR #2 tardo aproximadamente 26 horas en recibir su primer comentario, superando el acuerdo de 24 horas. |
 
-## 2. Contraste de acciones de la Semana 6
+## 2. Inspeccion de los cinco elementos
 
-### Acción previa 1
-**Alertas de PR pendientes a las 12 horas en Discord.**  
-Responsable: Axel Pari.  
-Estado al cierre: **[VERIFICAR EN EL TABLERO: CUMPLIDA / NO CUMPLIDA]**.  
-Evidencia: **[PEGAR ENLACE, CAPTURA O EVENTO]**.
+- **Personas:** hubo distribucion de responsabilidades, pero se requiere reforzar la capacidad de respuesta para evitar que una revision dependa demasiado tiempo de una sola persona.
+- **Interacciones:** la principal friccion observable fue la demora de 26 h en la primera revision del PR #2.
+- **Procesos:** el flujo Backlog -> En preparacion -> Listo -> En desarrollo -> En revision -> En pruebas -> Terminado resulto util, pero el Issue #12 evidencio que la puerta DoR debe aplicarse con mayor disciplina.
+- **Herramientas:** GitHub Projects permite visualizar estados, pero el historial disponible no permite reconstruir todos los tiempos de espera por columna; esta ausencia se registra como friccion de herramienta.
+- **Definicion de Terminado:** funciono como regla de cierre: solo #10 y #11 fueron contabilizados en la velocidad final.
 
-### Acción previa 2
-**Estandarizar `.env.example` y documentar la ejecución de Jest/SonarCloud.**  
-Responsable: Eddy Mamani.  
-Estado al cierre: **[VERIFICAR EN EL REPOSITORIO: CUMPLIDA / NO CUMPLIDA]**.  
-Evidencia: **[PEGAR ARCHIVO/COMMIT]**.
+## 3. Cuellos de botella y fricciones
 
-## 3. Cuellos de botella
+### CB-01 Revision de PR
+- Espera: **26 h (1.08 dias)**.
+- Tipo: **Transferencia entre personas**.
+- Evidencia: primer comentario del PR #2 despues del limite acordado de 24 h.
 
-### CB-01 — Espera en revisión
-**Dato:** 26 horas ≈ 1.08 días para el primer comentario del PR #2.  
-**Clasificación:** transferencia entre personas.  
-**Consecuencia:** retraso en el flujo hacia revisión e integración.
+### FR-02 Historial de tiempos insuficiente
+- Dias de espera: **no calculables de forma auditable con la evidencia disponible**.
+- Tipo: **Friccion de herramientas**.
+- Decision: no inventar valores; registrar la falta de historial como problema a corregir.
 
-### CB-02 — Falta de historial suficiente por columna
-Si GitHub Projects no permite reconstruir con evidencia los días de permanencia de cada elemento en cada columna, se registra esta carencia como una **fricción de herramienta**. No se inventan tiempos.
+### FR-03 Requisitos incompletos
+- Evidencia: dudas del Issue #12 sobre `rssi` y `ubicacion`.
+- Tipo: **Proceso / DoR**.
 
 ## 4. Resultado de la retrospectiva
 
-El equipo acuerda:
-1. Reducir el tiempo de primera revisión de Pull Requests.
-2. Estandarizar la configuración necesaria para pruebas y análisis.
-3. Evitar que historias con ambigüedades de especificación pasen a `Listo`.
-4. Medir las acciones mediante indicadores verificables en el Sprint 2 o en la Semana 8.
+El equipo acuerda llevar al plan de mejora tres acciones: reducir el tiempo de primera revision de PR, estandarizar la configuracion local de pruebas/analisis y reforzar la puerta DoR. Cada accion queda asociada a un responsable, momento de entrada e indicador verificable.
