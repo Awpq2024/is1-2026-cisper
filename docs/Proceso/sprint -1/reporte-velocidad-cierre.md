@@ -1,57 +1,47 @@
-# Reporte de Velocidad de Cierre y Burndown Final — Sprint 1 (Semana 7)
+# Reporte de velocidad de cierre y burndown final - Sprint 1
 
-**Curso:** Ingeniería de Software I (IS1-2026)  
 **Proyecto:** CISPER (`is1-2026-cisper`)  
-**Sprint:** Sprint 1  
-**Puntos comprometidos:** 21 pts  
+**Curso:** Ingeniería de Software I (IS1-2026)  
+**Tipo de medición:** Velocidad **de cierre**  
+**Duración:** 2 semanas / 10 días hábiles  
+**Fecha de inicio usada en la simulación:** 15/09/2026  
+**Puntos totales planificados:** 21 pts  
+**Puntos cerrados con Definición de Terminado:** 8 pts  
+**Velocidad de cierre:** **8 puntos de historia**  
+**Puntos pendientes al cierre:** 13 pts  
 
-## 1. Estado conocido al corte de Semana 6
 
-| Issue | Elemento | Puntos | Estado al Día 5 | Cumple DoD al Día 5 |
-|---|---|---:|---|---|
-| #10 | Configurar contrato OpenAPI y rutas de `/api/v1/lecturas` | 5 | Terminado | Sí |
-| #11 | Implementar prueba de integración inicial con Jest | 3 | Terminado | Sí |
-| #12 | Validación de payload RFID (EPC, lectorId, RSSI) | 5 | En desarrollo | No |
-| #13 | Integración de servicio RFID con capa de persistencia | 8 | En preparación | No |
 
-Al Día 5 se habían completado **8 puntos de historia**. Los 13 puntos de los Issues #12 y #13 no se contabilizaban porque todavía no cumplían completamente la Definición de Terminado.
+## 1. Regla de cálculo
 
-## 2. Estado final del Sprint 1
+La velocidad se calcula sumando únicamente los puntos de los elementos que cumplen completamente la **Definición de Terminado (DoD)** al cierre del Sprint. Un elemento en curso no aporta puntos a la velocidad.
 
-> Completar esta tabla con el estado REAL del último día en GitHub Projects. No marcar un elemento como terminado si no cumple el DoD.
+## 2. Resultado de cierre
 
-| Issue | Puntos | Estado final | Cumple DoD | PR / Commit de evidencia | Puntos computados |
-|---|---:|---|---|---|---:|
-| #10 | 5 | Terminado | Sí | [PEGAR PR/COMMIT] | 5 |
-| #11 | 3 | Terminado | Sí | [PEGAR PR/COMMIT] | 3 |
-| #12 | 5 | [ESTADO REAL] | [SÍ/NO] | [PEGAR PR/COMMIT SI APLICA] | [0 o 5] |
-| #13 | 8 | [ESTADO REAL] | [SÍ/NO] | [PEGAR PR/COMMIT SI APLICA] | [0 o 8] |
+| Estado | Puntos |
+|---|---:|
+| Planificados | 21 |
+| Cerrados con DoD | 8 |
+| Pendientes | 13 |
+| Velocidad final | **8** |
 
-## 3. Velocidad de cierre
+## 3. Burndown final
 
-**Fórmula:**
+| Día | Puntos ideales | Puntos reales restantes | Observación |
+|---:|---:|---:|---|
+| 1 | 21.0 | 21.0 | Inicio del Sprint 1 |
+| 2 | 18.7 | 21.0 | Trabajo inicial |
+| 3 | 16.3 | 16.0 | Cierre de elemento de 5 pts |
+| 4 | 14.0 | 13.0 | Cierre de elemento de 3 pts |
+| 5 | 11.7 | 13.0 | Corte de medio sprint |
+| 6 | 9.3 | 13.0 | Sin cierre adicional |
+| 7 | 7.0 | 13.0 | Sin cierre adicional |
+| 8 | 4.7 | 13.0 | Sin cierre adicional |
+| 9 | 2.3 | 13.0 | Sin cierre adicional |
+| 10 | 0.0 | 13.0 | Cierre con 13 pts pendientes |
 
-`Velocidad de cierre = suma de puntos de los elementos que cumplen el DoD al cierre`
+**Gráfico:** [`burndown-final-sprint1.png`](./burndown-final-sprint1.png)
 
-**Velocidad final del Sprint 1:** **[COMPLETAR] puntos de historia de 21 comprometidos.**
+## 4. Lectura del burndown
 
-No se contabilizan elementos parcialmente desarrollados, en revisión o en pruebas que no cumplan completamente el DoD.
-
-## 4. Burndown final
-
-| Día | Fecha | Puntos ideales | Puntos reales restantes | Evidencia / hito |
-|---|---|---:|---:|---|
-| 1 | 15/09/2026 | 21.0 | 21.0 | Inicio del Sprint 1 |
-| 2 | 16/09/2026 | 18.9 | 21.0 | Trabajo inicial |
-| 3 | 17/09/2026 | 16.8 | 16.0 | Issue #10 completado (+5 pts) |
-| 4 | 18/09/2026 | 14.7 | 13.0 | Issue #11 completado (+3 pts) |
-| 5 | 21/09/2026 | 12.6 | 13.0 | Corte de medio sprint |
-| 6 | 22/09/2026 | 10.5 | [DATO REAL] | [HITO REAL] |
-| 7 | 23/09/2026 | 8.4 | [DATO REAL] | [HITO REAL] |
-| 8 | 24/09/2026 | 4.2 | [DATO REAL] | [HITO REAL] |
-| 9 | 25/09/2026 | 2.1 | [DATO REAL] | [HITO REAL] |
-| 10 | Cierre | 0.0 | [DATO REAL] | Cierre del Sprint 1 |
-
-## 5. Conclusión
-
-El Sprint 1 se cierra considerando únicamente elementos verificables que cumplen la Definición de Terminado. La velocidad final y el burndown se utilizan como datos del equipo para revisar su proceso y preparar las acciones de mejora del Sprint 2.
+La línea real termina por encima de la línea ideal. El equipo cierra 8 de 21 puntos y mantiene 13 puntos pendientes. Esto indica que el Sprint terminó con trabajo no completado conforme al DoD y que los bloqueos deben revisarse en la Sprint Retrospective.
