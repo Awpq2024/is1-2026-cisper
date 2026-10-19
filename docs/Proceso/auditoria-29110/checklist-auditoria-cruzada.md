@@ -1,47 +1,19 @@
-# Lista de comprobación — Auditoría cruzada ISO/IEC 29110
+# Checklist de auditoría cruzada — SIGIBE 
 
-**Equipo auditor:** CISPER  
-**Equipo auditado previsto:** SIGIBE (confirmar en clase)  
-**Estado:** plantilla para completar durante la revisión.
 
-## A. Condiciones de entrada
-
-| ID | Condición | Resultado de la sesión | Evidencia revisada (ruta/URL/ID) | Observación |
-|---|---|---|---|---|
-| EC-01 | Acuerdo documentado, aprobado y baselined | Pendiente | Pendiente | |
-| EC-02 | Estudio de factibilidad previo al inicio | Pendiente | Pendiente | |
-| EC-03 | Equipo asignado y capacitado | Pendiente | Pendiente | |
-| EC-04 | Ciclo de desarrollo documentado | Pendiente | Pendiente | |
-| EC-05 | Recursos e infraestructura disponibles | Pendiente | Pendiente | |
-
-## B. Resultados PM
-
-| ID | Resultado a revisar | Estado de la sesión | Evidencia revisada (ruta/URL/ID) | Hallazgo |
-|---|---|---|---|---|
-| PM.O1 | Planificación del proyecto | Pendiente | Pendiente | |
-| PM.O2 | Seguimiento y control | Pendiente | Pendiente | |
-| PM.O3 | Gestión de cambios | Pendiente | Pendiente | |
-| PM.O4 | Revisiones, acuerdos y seguimiento | Pendiente | Pendiente | |
-| PM.O5 | Gestión de riesgos | Pendiente | Pendiente | |
-| PM.O6 | Gestión de versiones/configuración | Pendiente | Pendiente | |
-| PM.O7 | Aseguramiento de calidad | Pendiente | Pendiente | |
-
-## C. Resultados SI
-
-| ID | Resultado a revisar | Estado de la sesión | Evidencia revisada (ruta/URL/ID) | Hallazgo |
-|---|---|---|---|---|
-| SI.O1 | Implementación conforme al plan | Pendiente | Pendiente | |
-| SI.O2 | Requisitos y trazabilidad | Pendiente | Pendiente | |
-| SI.O3 | Arquitectura y diseño | Pendiente | Pendiente | |
-| SI.O4 | Construcción y pruebas unitarias | Pendiente | Pendiente | |
-| SI.O5 | Integración y pruebas | Pendiente | Pendiente | |
-| SI.O6 | Ensamblado del producto | Pendiente | Pendiente | |
-| SI.O7 | Verificación y validación | Pendiente | Pendiente | |
-
-## D. Cierre de la revisión
-- [ ] Equipo y auditor confirmados.
-- [ ] Evidencias abiertas y referencias anotadas.
-- [ ] Estado registrado para cada condición y resultado.
-- [ ] Hallazgos y acciones acordados documentados.
-- [ ] Anexo A actualizado.
-- [ ] Enlaces, rutas y hashes comprobados antes de publicar.
+| Resultado | Estado  | Artefacto hipotético a abrir | Pregunta de control |
+|---|---|---|---|
+| PM.O1 | Evidenciado en parte | S01 acta, S06 plan Sprint | ¿Existe Agreement/aceptación fechada? |
+| PM.O2 | Evidenciado en parte | tablero, burndown, retrospectiva | ¿El historial muestra avance y correcciones? |
+| PM.O3 | Evidenciado en parte | deuda/cambios de contrato | ¿Existe solicitud formal con impacto/aprobación? |
+| PM.O4 | Evidenciado en parte | actas/retro | ¿Hay revisión con cliente? |
+| PM.O5 | Evidenciado en parte | registro de riesgos hipotético | ¿Riesgos tienen dueño y tratamiento? |
+| PM.O6 | Evidenciado en parte | Git, tags/baselines | ¿La baseline es explícita y verificable? |
+| PM.O7 | Evidenciado en parte | DoD, quality gates, V&V | ¿Hay registros de ejecución? |
+| SI.O1 | Evidenciado en parte | Sprint + tablero | ¿Cada tarea tiene responsable/evidencia? |
+| SI.O2 | Evidenciado en parte | OpenAPI + RF/RNF | ¿Existe trazabilidad y aprobación? |
+| SI.O3 | Evidenciado en parte | C4 L1-L3 | ¿Existe baseline de diseño fechada? |
+| SI.O4 | Evidenciado en parte | esqueleto TypeScript | ¿Hay commits y pruebas unitarias? |
+| SI.O5 | Evidenciado en parte | test de integración | ¿Hay resultados registrados? |
+| SI.O6 | Evidenciado en parte | repositorio/documentación | ¿Existe ensamblado y entrega? |
+| SI.O7 | Evidenciado en parte | quality gates/V&V | ¿Los registros son completos y fechados? |
