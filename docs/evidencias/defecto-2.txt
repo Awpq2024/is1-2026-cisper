@@ -1,0 +1,47 @@
+Experimento posterior a la implementación, no acredita TDD individual.
+DEFECTO TEMPORAL:
+TAP version 13
+# Subtest: VI: no confirma una escritura rechazada por el respaldo
+not ok 1 - VI: no confirma una escritura rechazada por el respaldo
+  ---
+  duration_ms: 1.368838
+  type: 'test'
+  location: '/mnt/data/CISPER_S14_referencia/test/s14.test.js:5:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (/mnt/data/CISPER_S14_referencia/test/s14.test.js:5:179)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 50.950483
+
+RESTAURACIÓN:
+TAP version 13
+# Subtest: VI: no confirma una escritura rechazada por el respaldo
+ok 1 - VI: no confirma una escritura rechazada por el respaldo
+  ---
+  duration_ms: 1.805535
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 70.430423

@@ -1,11 +1,15 @@
-## Política de pruebas unitarias (Semana 12)
+## Política de configuración y secretos (Semana 14)
 
-- Toda funcionalidad nueva o modificación de una regla del núcleo se desarrolla con Red-Green-Refactor: escribir la prueba, observar el fallo esperado, implementar lo mínimo y mejorar la estructura sin cambiar el resultado. Para código existente que se modifica, primero documentar pruebas de caracterización en verde.
-- Las pruebas deben tener preparación, llamada y aserción, ser independientes, repetibles, sin acceso a la base real ni servicios externos. Utilizar dobles de prueba cuando corresponda.
-- Cada integrante registra el caso, el elemento del tablero, el mensaje de fallo, la estrategia de verde (Fingirlo, Triangular o Implementación obvia), la refactorización y el commit; mínimo tres ciclos completos por integrante.
-- La suite completa se ejecuta con una sola orden (`npm test`, si el manifiesto del repositorio la define así). Para este ejemplo: `npm test`; cobertura: `npm run coverage` con Node.js 22. En el proyecto real, conservar el marco existente (Jest si está configurado) y documentar sus órdenes verificadas.
-- Cada módulo crítico tiene categoría de riesgo, criterio de cobertura y meta acordada. La meta del curso para Semana 17 es al menos 80 %. Registrar cobertura por módulo y separar código nuevo del anterior, según salida de la herramienta.
-- Prohibido comentar, omitir o desactivar pruebas para integrar. No integrar defectos plantados; restaurar el código y ejecutar toda la suite.
-- La integración exige PR, revisión de otro integrante y salida completa en verde anotada; no se configura CI en esta semana. El revisor comprueba casos, mensajes y aserciones; quien integra verifica la salida y el PR. La política entra por su propio PR.
+- Los valores que varían entre despliegues se leen exclusivamente de variables de entorno; la aplicación valida los valores requeridos al iniciar y falla de forma explícita si faltan. No hay valores reales por defecto.
+- `.env.example` se versiona con nombres, significado, clasificación y ejemplos inofensivos. `.env`, credenciales y archivos privados se excluyen de Git y del contexto de Docker. Los secretos no se pasan como argumentos de construcción ni se registran en eventos.
+- Un secreto detectado en el historial se considera expuesto: el responsable lo revoca o rota en el servicio emisor, registra fecha y confirmación sin el valor y acuerda con el equipo cualquier saneamiento del historial.
+- El revisor comprueba el diff, la plantilla, las exclusiones, la prueba de fuego del repositorio y la ejecución con dos entornos; quien integra verifica que la suite está en verde y anota su salida en el PR.
+- Fuente: Wiggins (2017), factor III; guía de laboratorio S14, Fase 1.
 
-Fuentes: Beck (2002), caps. 25–28 y 32; Martin (2008), pp. 132–133; Sommerville (2016), pp. 233–236; SWEBOK v4.0 (2024), KA 5, § 4; regla del curso IS1, Semana 12.
+## Política de manejo de errores (Semana 14)
+
+- Ningún bloque de captura queda vacío ni convierte un error de persistencia en éxito. Antes de corregir un defecto, se escribe una prueba que lo fuerza, se observa el rojo, se corrige y se refactoriza con la suite en verde.
+- Se propaga el error con contexto seguro a la frontera que puede tratarlo. En HTTP, una entrada inválida recibe 400, una indisponibilidad del respaldo recibe 503 y una escritura confirmada recibe 201 (adaptar al contrato OpenAPI real). No se envía la traza interna al cliente.
+- Cada evento se emite a stdout con momento, nivel, operación y resultado, sin datos personales, payloads completos, credenciales ni identificadores sensibles. La plataforma captura los eventos; la aplicación no escribe archivos de log.
+- El revisor comprueba el rojo, verde, refactorización y suite completa; quien integra comprueba el resultado registrado, el tratamiento explícito y la salida estándar.
+- Fuente: IEEE Computer Society (2024), SWEBOK KA 4, § 4.5; Martin (2008), cap. 7; Wiggins (2017), factor XI.

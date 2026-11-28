@@ -1,90 +1,51 @@
-# is1-2026-cisper
+# CISPER – Semana 14 | referencia ejecutable
 
-…
+**No es el código original de CISPER.** Continúa el ejemplo autónomo S12. No sobrescribas `src`, `package.json`, pruebas, contrato OpenAPI ni persistencia del repositorio real. El servicio de respaldo del ejemplo es de laboratorio (una instancia, archivo JSONL persistente, sin autenticación, red aislada); en CISPER usa el servicio de respaldo existente. No se ha construido ni publicado ninguna imagen aquí.
 
-3\. CONTEXTO DEL PROYECTO
+## Qué subir y en qué rama
 
-El proyecto CISPER toma como contexto a Cisper Electronics B.V., empresa real especializada en la distribución de soluciones de tecnología RAIN RFID.
+1. `docs/config-secretos-s14`: actualizar el `CONTRIBUTING.md` de la raíz con la primera política de `docs/Politicas_para_CONTRIBUTING.md`; PR propio, revisión y suite.
+2. `docs/manejo-errores-s14`: agregar la segunda política al mismo archivo, por PR propio.
+3. `refactor/factor-iii-config`: adaptar `src/config.js` y `.env.example`, agregar exclusiones a `.gitignore` sin borrar las reglas existentes. Dharien; revisor Axel.
+4. `refactor/factor-vi-estado`: adaptar `src/repositorio.js` al respaldo existente. Luis; revisor Dharien.
+5. `refactor/factor-xi-eventos`: adaptar `src/logger.js`. Eddy; revisor Luis.
+6. `fix/errores-respaldo-s14`: corregir un módulo asignado a Axel (y mantener PR de refactor separado por factor/módulo si aplica). Revisor Eddy. Cada integrante debe realizar su propio ciclo rojo-verde-refactor y PR de refactorización, sin mezclar factores; asignación por confirmar.
+7. `chore/docker-s14`: crear `Dockerfile` y `.dockerignore` en la raíz, adaptados a las rutas/gestor reales. El `backing/` es solo una opción de laboratorio, no sustituye el almacenamiento real. Integrar con revisión y suite.
 
-Cisper ofrece productos relacionados con esta tecnología, incluyendo lectores RFID, etiquetas (tags), antenas y otros componentes destinados a soluciones de identificación y seguimiento.
+No subas el ZIP como archivo. Los registros de la referencia pueden archivarse en `docs/Proceso/semana-14/referencia/`, identificados como ejemplo, no como evidencia de main. No subas `.env` ni credenciales. No configures CI ni despliegues esta semana.
 
-El proyecto académico propone desarrollar una plataforma de software orientada a la gestión de inventario y al procesamiento de lecturas masivas provenientes de dispositivos RAIN RFID.
+## Ejecución local de la referencia
 
-Fuente del contexto empresarial: sitio oficial de Cisper Electronics B.V.
+Requiere Node 22 o superior: `npm ci`, `npm test`, `npm run smoke`. El humo arranca dos procesos y un respaldo aislado, cambia APP_ENV, reinicia ambos y comprueba la recuperación y el error 503. No requiere Docker. Los 4 defectos temporales de `evidencias/` son experimentos posteriores al código, no ciclos TDD de los estudiantes.
 
+## Construcción desde main y publicación (Bash / Git Bash)
 
+Tras adaptar e integrar los PR, en un clon limpio del repositorio real y con Docker Desktop iniciado:
 
-4. DESCRIPCIÓN DEL PROYECTO
+```bash
+git switch main
+git pull --ff-only origin main
+git status --porcelain  # debe estar vacío, incluidos archivos no rastreados
+npm ci
+npm test
+SHA=$(git rev-parse HEAD)
+OWNER=awpq2024 # confirmar propietario con permiso de publicación
+IMAGE=ghcr.io/$OWNER/is1-2026-cisper:$SHA
+docker build --label "org.opencontainers.image.revision=$SHA" --label "org.opencontainers.image.source=https://github.com/Awpq2024/is1-2026-cisper" -t "$IMAGE" .
+```
 
-Nombre: CISPER
+Para la referencia, ejecutar `bash scripts/smoke-docker.sh "$IMAGE"`; para el sistema real, adaptar las rutas, payload y servicio de respaldo antes de ejecutarlo. Guardar salida de la suite, prueba de humo, inspección y auditoría de secretos. La misma imagen debe pasar A y B sin reconstrucción. Revisar `docker history --no-trunc "$IMAGE"` localmente sin copiar secretos a evidencias; revisar capas y contenido, no solo `.dockerignore`. Revisar historial del repo; si hubo secreto, rotarlo en el emisor. La exclusión de `.env` no garantiza por sí sola que no haya secretos.
 
-Tipo de solución: Plataforma web y API REST.
+```bash
+read -rsp 'PAT clásico (write:packages): ' CR_PAT; echo
+printf '%s' "$CR_PAT" | docker login ghcr.io -u TU_USUARIO --password-stdin
+unset CR_PAT
+docker push "$IMAGE"
+docker pull "$IMAGE"
+docker image inspect "$IMAGE" --format '{{index .Config.Labels "org.opencontainers.image.revision"}} {{json .RepoDigests}}'
+docker logout ghcr.io
+```
 
-Área: Gestión de inventario y trazabilidad mediante RAIN RFID.
+Comprobar que la revisión coincide con SHA, registrar digest y enlace real del paquete, vincularlo al repositorio y otorgar permiso de lectura al docente. No publicar el proyecto en abierto sin autorización. Verificar descarga desde otra sesión autorizada. `docker pull` de una etiqueta genérica no acredita trazabilidad. Si la suite real usa Jest, conserva su comando y lockfile.
 
-4.1. Propósito
-
-El proyecto tiene como propósito desarrollar una plataforma que permita gestionar información de inventario y procesar lecturas masivas obtenidas mediante tecnología RAIN RFID.
-
-La plataforma buscará facilitar la identificación de productos o activos, registrar sus movimientos y proporcionar información de trazabilidad para apoyar las operaciones de inventario.
-
-4.2. Problema
-
-En un entorno de inventario con una gran cantidad de productos o activos, realizar la identificación y registro de manera manual puede generar demoras, errores de registro y dificultades para conocer la ubicación o movimiento de los elementos.
-
-La utilización de RAIN RFID permite realizar identificaciones de múltiples elementos mediante lectores y antenas. El proyecto CISPER plantea una solución de software capaz de recibir, procesar, almacenar y consultar esa información.
-
-4.3. Objetivo general
-
-Desarrollar una plataforma web con API REST para gestionar inventario y procesar lecturas masivas RAIN RFID, proporcionando información organizada para la identificación y trazabilidad de activos.
-
-4.4. Alcance inicial
-
-El alcance inicial contempla:
-
-Gestión de productos o activos.
-
-Registro de etiquetas RFID.
-
-Recepción y procesamiento de lecturas RFID.
-
-Registro de entradas y salidas.
-
-Consulta del inventario.
-
-Trazabilidad de movimientos.
-
-Exposición de servicios mediante API REST.
-
-Interfaz web para consultar y gestionar la información.
-
-El alcance podrá ajustarse conforme avance el análisis y las decisiones de arquitectura del proyecto.
-
-
-
-5\. ACTORES INICIALES
-
-Los actores identificados inicialmente para el proyecto son:
-
-Administrador
-
-Gestiona usuarios, configuración y parámetros generales de la plataforma.
-
-Operador de almacén
-
-Utiliza el sistema para consultar inventario, registrar operaciones y revisar lecturas RFID.
-
-Responsable de inventario
-
-Supervisa el estado del inventario y consulta la trazabilidad de los activos.
-
-Sistema de lectores RFID
-
-Representa los dispositivos que generan las lecturas de etiquetas RFID.
-
-Usuario de consulta
-
-Consulta información de productos, activos, inventario y movimientos según los permisos establecidos.
-
-Estos actores constituyen una identificación inicial y deberán ser refinados durante las siguientes etapas del proyecto.
-
+Referencias: https://docs.docker.com/reference/dockerfile/ y https://docs.github.com/es/packages/working-with-a-github-packages-registry/working-with-the-container-registry

@@ -1,0 +1,110 @@
+
+> cisper-s14-referencia@0.1.0 test
+> node --test test/*.test.js
+
+TAP version 13
+# Subtest: acepta EPC hexadecimal
+ok 1 - acepta EPC hexadecimal
+  ---
+  duration_ms: 1.056743
+  type: 'test'
+  ...
+# Subtest: rechaza EPC vacío
+ok 2 - rechaza EPC vacío
+  ---
+  duration_ms: 0.205864
+  type: 'test'
+  ...
+# Subtest: rechaza caracteres no hexadecimales
+ok 3 - rechaza caracteres no hexadecimales
+  ---
+  duration_ms: 0.702339
+  type: 'test'
+  ...
+# Subtest: acepta instante ISO UTC
+ok 4 - acepta instante ISO UTC
+  ---
+  duration_ms: 1.322517
+  type: 'test'
+  ...
+# Subtest: rechaza fecha ilegible
+ok 5 - rechaza fecha ilegible
+  ---
+  duration_ms: 0.739053
+  type: 'test'
+  ...
+# Subtest: rechaza fecha inexistente normalizada
+ok 6 - rechaza fecha inexistente normalizada
+  ---
+  duration_ms: 0.14896
+  type: 'test'
+  ...
+# Subtest: acepta identificador de lector
+ok 7 - acepta identificador de lector
+  ---
+  duration_ms: 0.807294
+  type: 'test'
+  ...
+# Subtest: rechaza identificador vacío
+ok 8 - rechaza identificador vacío
+  ---
+  duration_ms: 0.152435
+  type: 'test'
+  ...
+# Subtest: rechaza espacios y tipos no textuales
+ok 9 - rechaza espacios y tipos no textuales
+  ---
+  duration_ms: 0.588691
+  type: 'test'
+  ...
+# Subtest: acepta límites inclusivos
+ok 10 - acepta límites inclusivos
+  ---
+  duration_ms: 1.097564
+  type: 'test'
+  ...
+# Subtest: rechaza valores inferiores al mínimo
+ok 11 - rechaza valores inferiores al mínimo
+  ---
+  duration_ms: 0.130002
+  type: 'test'
+  ...
+# Subtest: rechaza exceso y tipos no numéricos
+ok 12 - rechaza exceso y tipos no numéricos
+  ---
+  duration_ms: 0.103403
+  type: 'test'
+  ...
+# Subtest: III: rechaza puerto fuera de rango
+ok 13 - III: rechaza puerto fuera de rango
+  ---
+  duration_ms: 1.762527
+  type: 'test'
+  ...
+# Subtest: VI: no confirma una escritura rechazada por el respaldo
+ok 14 - VI: no confirma una escritura rechazada por el respaldo
+  ---
+  duration_ms: 0.430778
+  type: 'test'
+  ...
+# Subtest: XI: emite evento estructurado sin campos adicionales
+ok 15 - XI: emite evento estructurado sin campos adicionales
+  ---
+  duration_ms: 1.219564
+  type: 'test'
+  ...
+# Subtest: Error: respaldo caido devuelve 503, nunca 201
+ok 16 - Error: respaldo caido devuelve 503, nunca 201
+  ---
+  duration_ms: 38.481991
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 146.183682

@@ -1,0 +1,1 @@
+{"name":"cisper-s14-referencia","version":"0.1.0","private":true,"type":"commonjs","engines":{"node":">=22"},"scripts":{"start":"node src/server.js","test":"node --test test/*.test.js","smoke":"node scripts/smoke-local.js"}}

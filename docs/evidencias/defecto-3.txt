@@ -1,0 +1,70 @@
+Experimento posterior a la implementación, no acredita TDD individual.
+DEFECTO TEMPORAL:
+TAP version 13
+# Subtest: XI: emite evento estructurado sin campos adicionales
+not ok 1 - XI: emite evento estructurado sin campos adicionales
+  ---
+  duration_ms: 2.150506
+  type: 'test'
+  location: '/mnt/data/CISPER_S14_referencia/test/s14.test.js:6:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   'extra',
+        'momento',
+        'nivel',
+        'operacion',
+        'resultado'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'momento'
+    1: 'nivel'
+    2: 'operacion'
+    3: 'resultado'
+  actual:
+    0: 'extra'
+    1: 'momento'
+    2: 'nivel'
+    3: 'operacion'
+    4: 'resultado'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/mnt/data/CISPER_S14_referencia/test/s14.test.js:6:162)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 56.427498
+
+RESTAURACIÓN:
+TAP version 13
+# Subtest: XI: emite evento estructurado sin campos adicionales
+ok 1 - XI: emite evento estructurado sin campos adicionales
+  ---
+  duration_ms: 1.489436
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 48.481035
