@@ -1,0 +1,197 @@
+Defecto temporal: valor.trim().length > 0 -> valor.length > 0
+Salida con defecto (exit 1, 0.13s):
+TAP version 13
+# Subtest: acepta EPC hexadecimal
+ok 1 - acepta EPC hexadecimal
+  ---
+  duration_ms: 1.035682
+  type: 'test'
+  ...
+# Subtest: rechaza EPC vacío
+ok 2 - rechaza EPC vacío
+  ---
+  duration_ms: 0.204192
+  type: 'test'
+  ...
+# Subtest: rechaza caracteres no hexadecimales
+ok 3 - rechaza caracteres no hexadecimales
+  ---
+  duration_ms: 0.772453
+  type: 'test'
+  ...
+# Subtest: acepta instante ISO UTC
+ok 4 - acepta instante ISO UTC
+  ---
+  duration_ms: 1.079376
+  type: 'test'
+  ...
+# Subtest: rechaza fecha ilegible
+ok 5 - rechaza fecha ilegible
+  ---
+  duration_ms: 0.658905
+  type: 'test'
+  ...
+# Subtest: rechaza fecha inexistente normalizada
+ok 6 - rechaza fecha inexistente normalizada
+  ---
+  duration_ms: 0.107218
+  type: 'test'
+  ...
+# Subtest: acepta identificador de lector
+ok 7 - acepta identificador de lector
+  ---
+  duration_ms: 1.074759
+  type: 'test'
+  ...
+# Subtest: rechaza identificador vacío
+ok 8 - rechaza identificador vacío
+  ---
+  duration_ms: 0.305622
+  type: 'test'
+  ...
+# Subtest: rechaza espacios y tipos no textuales
+not ok 9 - rechaza espacios y tipos no textuales
+  ---
+  duration_ms: 2.403994
+  type: 'test'
+  location: '/mnt/data/CISPER_S12_codigo/test/lector.test.js:14:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   true,
+        false,
+    -   false
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: false
+    1: false
+  actual:
+    0: true
+    1: false
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/mnt/data/CISPER_S12_codigo/test/lector.test.js:15:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: acepta límites inclusivos
+ok 10 - acepta límites inclusivos
+  ---
+  duration_ms: 1.094629
+  type: 'test'
+  ...
+# Subtest: rechaza valores inferiores al mínimo
+ok 11 - rechaza valores inferiores al mínimo
+  ---
+  duration_ms: 0.127598
+  type: 'test'
+  ...
+# Subtest: rechaza exceso y tipos no numéricos
+ok 12 - rechaza exceso y tipos no numéricos
+  ---
+  duration_ms: 0.105346
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 11
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 100.617869
+
+Restauración (exit 0, 0.136s):
+TAP version 13
+# Subtest: acepta EPC hexadecimal
+ok 1 - acepta EPC hexadecimal
+  ---
+  duration_ms: 1.065446
+  type: 'test'
+  ...
+# Subtest: rechaza EPC vacío
+ok 2 - rechaza EPC vacío
+  ---
+  duration_ms: 0.246916
+  type: 'test'
+  ...
+# Subtest: rechaza caracteres no hexadecimales
+ok 3 - rechaza caracteres no hexadecimales
+  ---
+  duration_ms: 0.748467
+  type: 'test'
+  ...
+# Subtest: acepta instante ISO UTC
+ok 4 - acepta instante ISO UTC
+  ---
+  duration_ms: 1.032797
+  type: 'test'
+  ...
+# Subtest: rechaza fecha ilegible
+ok 5 - rechaza fecha ilegible
+  ---
+  duration_ms: 0.536803
+  type: 'test'
+  ...
+# Subtest: rechaza fecha inexistente normalizada
+ok 6 - rechaza fecha inexistente normalizada
+  ---
+  duration_ms: 0.103213
+  type: 'test'
+  ...
+# Subtest: acepta identificador de lector
+ok 7 - acepta identificador de lector
+  ---
+  duration_ms: 1.280554
+  type: 'test'
+  ...
+# Subtest: rechaza identificador vacío
+ok 8 - rechaza identificador vacío
+  ---
+  duration_ms: 0.156131
+  type: 'test'
+  ...
+# Subtest: rechaza espacios y tipos no textuales
+ok 9 - rechaza espacios y tipos no textuales
+  ---
+  duration_ms: 0.697782
+  type: 'test'
+  ...
+# Subtest: acepta límites inclusivos
+ok 10 - acepta límites inclusivos
+  ---
+  duration_ms: 1.069642
+  type: 'test'
+  ...
+# Subtest: rechaza valores inferiores al mínimo
+ok 11 - rechaza valores inferiores al mínimo
+  ---
+  duration_ms: 0.119617
+  type: 'test'
+  ...
+# Subtest: rechaza exceso y tipos no numéricos
+ok 12 - rechaza exceso y tipos no numéricos
+  ---
+  duration_ms: 0.10137
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 106.431777

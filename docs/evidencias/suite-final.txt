@@ -1,0 +1,86 @@
+
+> cisper-s12-nucleo-referencia@0.1.0 test
+> node --test test/*.test.js
+
+TAP version 13
+# Subtest: acepta EPC hexadecimal
+ok 1 - acepta EPC hexadecimal
+  ---
+  duration_ms: 0.99407
+  type: 'test'
+  ...
+# Subtest: rechaza EPC vacío
+ok 2 - rechaza EPC vacío
+  ---
+  duration_ms: 0.201528
+  type: 'test'
+  ...
+# Subtest: rechaza caracteres no hexadecimales
+ok 3 - rechaza caracteres no hexadecimales
+  ---
+  duration_ms: 0.722989
+  type: 'test'
+  ...
+# Subtest: acepta instante ISO UTC
+ok 4 - acepta instante ISO UTC
+  ---
+  duration_ms: 1.124032
+  type: 'test'
+  ...
+# Subtest: rechaza fecha ilegible
+ok 5 - rechaza fecha ilegible
+  ---
+  duration_ms: 0.51411
+  type: 'test'
+  ...
+# Subtest: rechaza fecha inexistente normalizada
+ok 6 - rechaza fecha inexistente normalizada
+  ---
+  duration_ms: 0.113999
+  type: 'test'
+  ...
+# Subtest: acepta identificador de lector
+ok 7 - acepta identificador de lector
+  ---
+  duration_ms: 1.066697
+  type: 'test'
+  ...
+# Subtest: rechaza identificador vacío
+ok 8 - rechaza identificador vacío
+  ---
+  duration_ms: 0.15562
+  type: 'test'
+  ...
+# Subtest: rechaza espacios y tipos no textuales
+ok 9 - rechaza espacios y tipos no textuales
+  ---
+  duration_ms: 0.760115
+  type: 'test'
+  ...
+# Subtest: acepta límites inclusivos
+ok 10 - acepta límites inclusivos
+  ---
+  duration_ms: 1.048922
+  type: 'test'
+  ...
+# Subtest: rechaza valores inferiores al mínimo
+ok 11 - rechaza valores inferiores al mínimo
+  ---
+  duration_ms: 0.12224
+  type: 'test'
+  ...
+# Subtest: rechaza exceso y tipos no numéricos
+ok 12 - rechaza exceso y tipos no numéricos
+  ---
+  duration_ms: 0.108881
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 92.241482
