@@ -1,0 +1,7 @@
+'use strict';
+const {test}=require('node:test');const assert=require('node:assert/strict');
+const {leerConfig}=require('../src/config');const {registrar}=require('../src/logger');const {crearRepositorio}=require('../src/repositorio');const {crearServidor}=require('../src/server');
+test('III: rechaza puerto fuera de rango',()=>assert.throws(()=>leerConfig({PORT:'70000',APP_ENV:'a',STORE_URL:'http://localhost:9000'}),/PORT invalido/));
+test('VI: no confirma una escritura rechazada por el respaldo',async()=>{const r=crearRepositorio('http://ejemplo.invalid',async()=>({ok:false,json:async()=>({error:'fallo'})}));await assert.rejects(()=>r.guardar({}),/respaldo/);});
+test('XI: emite evento estructurado sin campos adicionales',()=>{let linea;registrar('info','arranque','listo',v=>linea=v);const evento=JSON.parse(linea);assert.deepEqual(Object.keys(evento).sort(),['momento','nivel','operacion','resultado']);assert.equal(evento.resultado,'listo');});
+test('Error: respaldo caido devuelve 503, nunca 201',async t=>{const srv=crearServidor({ambiente:'a'},{guardar:async()=>{throw new Error('fallo');}},()=>{});await new Promise(resolve=>srv.listen(0,'127.0.0.1',resolve));t.after(()=>srv.close());const r=await fetch(`http://127.0.0.1:${srv.address().port}/api/v1/lecturas`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({epc:'AB12',lectorId:'L1',fechaHora:'2026-01-01T00:00:00.000Z',ubicacion:'A',rssi:-45})});assert.equal(r.status,503);});

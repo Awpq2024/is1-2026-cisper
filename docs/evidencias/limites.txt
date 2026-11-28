@@ -1,0 +1,1 @@
+Docker/Podman no instalados en el entorno de preparación. Imagen, inspección y push no ejecutados.

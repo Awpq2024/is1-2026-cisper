@@ -1,0 +1,15 @@
+
+> cisper-s14-referencia@0.1.0 smoke
+> node scripts/smoke-local.js
+
+respaldo listo
+{"momento":"2026-11-28T04:33:55.685Z","nivel":"info","operacion":"arranque","resultado":"listo"}
+A: {"dato":{"estado":"ok","ambiente":"aula"},"ms":105}
+{"momento":"2026-11-28T04:33:55.771Z","nivel":"info","operacion":"registrar_lectura","resultado":"guardada"}
+respaldo listo
+{"momento":"2026-11-28T04:33:55.866Z","nivel":"info","operacion":"arranque","resultado":"listo"}
+B: {"dato":{"estado":"ok","ambiente":"laboratorio"},"ms":89}
+Persistencia: lectura recuperada tras reiniciar ambos procesos
+{"momento":"2026-11-28T04:33:55.939Z","nivel":"error","operacion":"procesar_peticion","resultado":"servicio_no_disponible"}
+Respaldo caido: HTTP 503
+HUMO LOCAL OK (sin Docker)
