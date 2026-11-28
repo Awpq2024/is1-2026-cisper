@@ -1,0 +1,255 @@
+Ensayo local de referencia (no es evidencia de autoría de Axel).
+ROJO: exit 1, 0.123s
+TAP version 13
+# Subtest: acepta EPC hexadecimal
+ok 1 - acepta EPC hexadecimal
+  ---
+  duration_ms: 0.782346
+  type: 'test'
+  ...
+# Subtest: rechaza EPC vacío
+ok 2 - rechaza EPC vacío
+  ---
+  duration_ms: 0.146477
+  type: 'test'
+  ...
+# Subtest: rechaza caracteres no hexadecimales
+ok 3 - rechaza caracteres no hexadecimales
+  ---
+  duration_ms: 0.54143
+  type: 'test'
+  ...
+# Subtest: acepta instante ISO UTC
+ok 4 - acepta instante ISO UTC
+  ---
+  duration_ms: 0.93326
+  type: 'test'
+  ...
+# Subtest: rechaza fecha ilegible
+ok 5 - rechaza fecha ilegible
+  ---
+  duration_ms: 0.537295
+  type: 'test'
+  ...
+# Subtest: rechaza fecha inexistente normalizada
+ok 6 - rechaza fecha inexistente normalizada
+  ---
+  duration_ms: 0.104865
+  type: 'test'
+  ...
+# Subtest: acepta identificador de lector
+ok 7 - acepta identificador de lector
+  ---
+  duration_ms: 0.933861
+  type: 'test'
+  ...
+# Subtest: rechaza identificador vacío
+ok 8 - rechaza identificador vacío
+  ---
+  duration_ms: 0.198714
+  type: 'test'
+  ...
+# Subtest: rechaza espacios y tipos no textuales
+ok 9 - rechaza espacios y tipos no textuales
+  ---
+  duration_ms: 0.815396
+  type: 'test'
+  ...
+# Subtest: acepta límites inclusivos
+not ok 10 - acepta límites inclusivos
+  ---
+  duration_ms: 2.029541
+  type: 'test'
+  location: '/mnt/data/CISPER_S12_codigo/test/rssi.test.js:6:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   undefined,
+    +   undefined
+    -   true,
+    -   true
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: true
+    1: true
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/mnt/data/CISPER_S12_codigo/test/rssi.test.js:7:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 9
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 94.191141
+
+VERDE: exit 0, 0.123s
+TAP version 13
+# Subtest: acepta EPC hexadecimal
+ok 1 - acepta EPC hexadecimal
+  ---
+  duration_ms: 0.801745
+  type: 'test'
+  ...
+# Subtest: rechaza EPC vacío
+ok 2 - rechaza EPC vacío
+  ---
+  duration_ms: 0.151684
+  type: 'test'
+  ...
+# Subtest: rechaza caracteres no hexadecimales
+ok 3 - rechaza caracteres no hexadecimales
+  ---
+  duration_ms: 0.549934
+  type: 'test'
+  ...
+# Subtest: acepta instante ISO UTC
+ok 4 - acepta instante ISO UTC
+  ---
+  duration_ms: 1.29163
+  type: 'test'
+  ...
+# Subtest: rechaza fecha ilegible
+ok 5 - rechaza fecha ilegible
+  ---
+  duration_ms: 0.66301
+  type: 'test'
+  ...
+# Subtest: rechaza fecha inexistente normalizada
+ok 6 - rechaza fecha inexistente normalizada
+  ---
+  duration_ms: 0.114429
+  type: 'test'
+  ...
+# Subtest: acepta identificador de lector
+ok 7 - acepta identificador de lector
+  ---
+  duration_ms: 0.688829
+  type: 'test'
+  ...
+# Subtest: rechaza identificador vacío
+ok 8 - rechaza identificador vacío
+  ---
+  duration_ms: 0.104204
+  type: 'test'
+  ...
+# Subtest: rechaza espacios y tipos no textuales
+ok 9 - rechaza espacios y tipos no textuales
+  ---
+  duration_ms: 0.945899
+  type: 'test'
+  ...
+# Subtest: acepta límites inclusivos
+ok 10 - acepta límites inclusivos
+  ---
+  duration_ms: 0.988332
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 93.434036
+
+REFACTOR: exit 0, 0.12s
+--- verde
++++ refactor
+@@ -1,7 +1,8 @@
+ 'use strict';
+ 
+ function validarRssi(valor) {
+-  return true;
++  const dentroDeRango = true;
++  return dentroDeRango;
+ }
+ 
+ module.exports = { validarRssi };
+
+TAP version 13
+# Subtest: acepta EPC hexadecimal
+ok 1 - acepta EPC hexadecimal
+  ---
+  duration_ms: 0.767084
+  type: 'test'
+  ...
+# Subtest: rechaza EPC vacío
+ok 2 - rechaza EPC vacío
+  ---
+  duration_ms: 0.248908
+  type: 'test'
+  ...
+# Subtest: rechaza caracteres no hexadecimales
+ok 3 - rechaza caracteres no hexadecimales
+  ---
+  duration_ms: 0.630572
+  type: 'test'
+  ...
+# Subtest: acepta instante ISO UTC
+ok 4 - acepta instante ISO UTC
+  ---
+  duration_ms: 0.940591
+  type: 'test'
+  ...
+# Subtest: rechaza fecha ilegible
+ok 5 - rechaza fecha ilegible
+  ---
+  duration_ms: 0.697371
+  type: 'test'
+  ...
+# Subtest: rechaza fecha inexistente normalizada
+ok 6 - rechaza fecha inexistente normalizada
+  ---
+  duration_ms: 0.108831
+  type: 'test'
+  ...
+# Subtest: acepta identificador de lector
+ok 7 - acepta identificador de lector
+  ---
+  duration_ms: 0.6286
+  type: 'test'
+  ...
+# Subtest: rechaza identificador vacío
+ok 8 - rechaza identificador vacío
+  ---
+  duration_ms: 0.110123
+  type: 'test'
+  ...
+# Subtest: rechaza espacios y tipos no textuales
+ok 9 - rechaza espacios y tipos no textuales
+  ---
+  duration_ms: 0.549573
+  type: 'test'
+  ...
+# Subtest: acepta límites inclusivos
+ok 10 - acepta límites inclusivos
+  ---
+  duration_ms: 1.150201
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 91.701129

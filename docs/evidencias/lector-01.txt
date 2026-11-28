@@ -1,0 +1,140 @@
+Ensayo local de referencia (no es evidencia de autoría de Dharien).
+ROJO: exit 1, 0.099s
+TAP version 13
+# Subtest: acepta EPC hexadecimal
+ok 1 - acepta EPC hexadecimal
+  ---
+  duration_ms: 0.813213
+  type: 'test'
+  ...
+# Subtest: rechaza EPC vacío
+ok 2 - rechaza EPC vacío
+  ---
+  duration_ms: 0.147579
+  type: 'test'
+  ...
+# Subtest: rechaza caracteres no hexadecimales
+ok 3 - rechaza caracteres no hexadecimales
+  ---
+  duration_ms: 0.600478
+  type: 'test'
+  ...
+# Subtest: acepta identificador de lector
+not ok 4 - acepta identificador de lector
+  ---
+  duration_ms: 1.43405
+  type: 'test'
+  location: '/mnt/data/CISPER_S12_codigo/test/lector.test.js:6:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/mnt/data/CISPER_S12_codigo/test/lector.test.js:7:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 3
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 71.065546
+
+VERDE: exit 0, 0.084s
+TAP version 13
+# Subtest: acepta EPC hexadecimal
+ok 1 - acepta EPC hexadecimal
+  ---
+  duration_ms: 1.091294
+  type: 'test'
+  ...
+# Subtest: rechaza EPC vacío
+ok 2 - rechaza EPC vacío
+  ---
+  duration_ms: 0.264712
+  type: 'test'
+  ...
+# Subtest: rechaza caracteres no hexadecimales
+ok 3 - rechaza caracteres no hexadecimales
+  ---
+  duration_ms: 0.892861
+  type: 'test'
+  ...
+# Subtest: acepta identificador de lector
+ok 4 - acepta identificador de lector
+  ---
+  duration_ms: 0.643822
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 55.884279
+
+REFACTOR: exit 0, 0.082s
+--- verde
++++ refactor
+@@ -1,7 +1,8 @@
+ 'use strict';
+ 
+ function validarLector(valor) {
+-  return true;
++  const identificadorAceptado = true;
++  return identificadorAceptado;
+ }
+ 
+ module.exports = { validarLector };
+
+TAP version 13
+# Subtest: acepta EPC hexadecimal
+ok 1 - acepta EPC hexadecimal
+  ---
+  duration_ms: 0.853402
+  type: 'test'
+  ...
+# Subtest: rechaza EPC vacío
+ok 2 - rechaza EPC vacío
+  ---
+  duration_ms: 0.144423
+  type: 'test'
+  ...
+# Subtest: rechaza caracteres no hexadecimales
+ok 3 - rechaza caracteres no hexadecimales
+  ---
+  duration_ms: 0.514051
+  type: 'test'
+  ...
+# Subtest: acepta identificador de lector
+ok 4 - acepta identificador de lector
+  ---
+  duration_ms: 0.62887
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 52.218192

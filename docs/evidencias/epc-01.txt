@@ -1,0 +1,86 @@
+Ensayo local de referencia (no es evidencia de autoría de Luis).
+ROJO: exit 1, 0.095s
+TAP version 13
+# Subtest: acepta EPC hexadecimal
+not ok 1 - acepta EPC hexadecimal
+  ---
+  duration_ms: 1.441873
+  type: 'test'
+  location: '/mnt/data/CISPER_S12_codigo/test/epc.test.js:6:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/mnt/data/CISPER_S12_codigo/test/epc.test.js:7:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 63.217519
+
+VERDE: exit 0, 0.091s
+TAP version 13
+# Subtest: acepta EPC hexadecimal
+ok 1 - acepta EPC hexadecimal
+  ---
+  duration_ms: 1.082992
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 61.294556
+
+REFACTOR: exit 0, 0.086s
+--- verde
++++ refactor
+@@ -1,7 +1,8 @@
+ 'use strict';
+ 
+ function validarEpc(valor) {
+-  return true;
++  const EPC_VALIDO = true;
++  return EPC_VALIDO;
+ }
+ 
+ module.exports = { validarEpc };
+
+TAP version 13
+# Subtest: acepta EPC hexadecimal
+ok 1 - acepta EPC hexadecimal
+  ---
+  duration_ms: 0.593718
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 49.921561

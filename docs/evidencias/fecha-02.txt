@@ -1,0 +1,223 @@
+Ensayo local de referencia (no es evidencia de autoría de Eddy).
+ROJO: exit 1, 0.095s
+TAP version 13
+# Subtest: acepta EPC hexadecimal
+ok 1 - acepta EPC hexadecimal
+  ---
+  duration_ms: 0.995222
+  type: 'test'
+  ...
+# Subtest: rechaza EPC vacío
+ok 2 - rechaza EPC vacío
+  ---
+  duration_ms: 0.2097
+  type: 'test'
+  ...
+# Subtest: rechaza caracteres no hexadecimales
+ok 3 - rechaza caracteres no hexadecimales
+  ---
+  duration_ms: 0.746544
+  type: 'test'
+  ...
+# Subtest: acepta instante ISO UTC
+ok 4 - acepta instante ISO UTC
+  ---
+  duration_ms: 0.904998
+  type: 'test'
+  ...
+# Subtest: rechaza fecha ilegible
+not ok 5 - rechaza fecha ilegible
+  ---
+  duration_ms: 1.989592
+  type: 'test'
+  location: '/mnt/data/CISPER_S12_codigo/test/fecha.test.js:10:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   true,
+    +   true
+    -   false,
+    -   false
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: false
+    1: false
+  actual:
+    0: true
+    1: true
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/mnt/data/CISPER_S12_codigo/test/fecha.test.js:11:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: acepta identificador de lector
+ok 6 - acepta identificador de lector
+  ---
+  duration_ms: 0.660828
+  type: 'test'
+  ...
+# Subtest: rechaza identificador vacío
+ok 7 - rechaza identificador vacío
+  ---
+  duration_ms: 0.10124
+  type: 'test'
+  ...
+# Subtest: rechaza espacios y tipos no textuales
+ok 8 - rechaza espacios y tipos no textuales
+  ---
+  duration_ms: 0.499048
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 7
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 64.189451
+
+VERDE: exit 0, 0.084s
+TAP version 13
+# Subtest: acepta EPC hexadecimal
+ok 1 - acepta EPC hexadecimal
+  ---
+  duration_ms: 1.008512
+  type: 'test'
+  ...
+# Subtest: rechaza EPC vacío
+ok 2 - rechaza EPC vacío
+  ---
+  duration_ms: 0.200697
+  type: 'test'
+  ...
+# Subtest: rechaza caracteres no hexadecimales
+ok 3 - rechaza caracteres no hexadecimales
+  ---
+  duration_ms: 0.772693
+  type: 'test'
+  ...
+# Subtest: acepta instante ISO UTC
+ok 4 - acepta instante ISO UTC
+  ---
+  duration_ms: 0.902906
+  type: 'test'
+  ...
+# Subtest: rechaza fecha ilegible
+ok 5 - rechaza fecha ilegible
+  ---
+  duration_ms: 0.80478
+  type: 'test'
+  ...
+# Subtest: acepta identificador de lector
+ok 6 - acepta identificador de lector
+  ---
+  duration_ms: 0.688849
+  type: 'test'
+  ...
+# Subtest: rechaza identificador vacío
+ok 7 - rechaza identificador vacío
+  ---
+  duration_ms: 0.112066
+  type: 'test'
+  ...
+# Subtest: rechaza espacios y tipos no textuales
+ok 8 - rechaza espacios y tipos no textuales
+  ---
+  duration_ms: 0.688529
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 55.819883
+
+REFACTOR: exit 0, 0.103s
+--- verde
++++ refactor
+@@ -1,7 +1,8 @@
+ 'use strict';
+ 
+ function validarFecha(valor) {
+-  return typeof valor === 'string' && Number.isFinite(Date.parse(valor));
++  const esTexto = typeof valor === 'string';
++  return esTexto && Number.isFinite(Date.parse(valor));
+ }
+ 
+ module.exports = { validarFecha };
+
+TAP version 13
+# Subtest: acepta EPC hexadecimal
+ok 1 - acepta EPC hexadecimal
+  ---
+  duration_ms: 0.750219
+  type: 'test'
+  ...
+# Subtest: rechaza EPC vacío
+ok 2 - rechaza EPC vacío
+  ---
+  duration_ms: 0.147949
+  type: 'test'
+  ...
+# Subtest: rechaza caracteres no hexadecimales
+ok 3 - rechaza caracteres no hexadecimales
+  ---
+  duration_ms: 0.536413
+  type: 'test'
+  ...
+# Subtest: acepta instante ISO UTC
+ok 4 - acepta instante ISO UTC
+  ---
+  duration_ms: 0.949794
+  type: 'test'
+  ...
+# Subtest: rechaza fecha ilegible
+ok 5 - rechaza fecha ilegible
+  ---
+  duration_ms: 0.798461
+  type: 'test'
+  ...
+# Subtest: acepta identificador de lector
+ok 6 - acepta identificador de lector
+  ---
+  duration_ms: 0.952278
+  type: 'test'
+  ...
+# Subtest: rechaza identificador vacío
+ok 7 - rechaza identificador vacío
+  ---
+  duration_ms: 0.111275
+  type: 'test'
+  ...
+# Subtest: rechaza espacios y tipos no textuales
+ok 8 - rechaza espacios y tipos no textuales
+  ---
+  duration_ms: 0.521921
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 71.796058

@@ -1,0 +1,194 @@
+Ensayo local de referencia (no es evidencia de autoría de Eddy).
+ROJO: exit 1, 0.09s
+TAP version 13
+# Subtest: acepta EPC hexadecimal
+ok 1 - acepta EPC hexadecimal
+  ---
+  duration_ms: 1.028731
+  type: 'test'
+  ...
+# Subtest: rechaza EPC vacío
+ok 2 - rechaza EPC vacío
+  ---
+  duration_ms: 0.225934
+  type: 'test'
+  ...
+# Subtest: rechaza caracteres no hexadecimales
+ok 3 - rechaza caracteres no hexadecimales
+  ---
+  duration_ms: 0.673446
+  type: 'test'
+  ...
+# Subtest: acepta instante ISO UTC
+not ok 4 - acepta instante ISO UTC
+  ---
+  duration_ms: 1.665983
+  type: 'test'
+  location: '/mnt/data/CISPER_S12_codigo/test/fecha.test.js:6:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/mnt/data/CISPER_S12_codigo/test/fecha.test.js:7:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: acepta identificador de lector
+ok 5 - acepta identificador de lector
+  ---
+  duration_ms: 0.664002
+  type: 'test'
+  ...
+# Subtest: rechaza identificador vacío
+ok 6 - rechaza identificador vacío
+  ---
+  duration_ms: 0.100609
+  type: 'test'
+  ...
+# Subtest: rechaza espacios y tipos no textuales
+ok 7 - rechaza espacios y tipos no textuales
+  ---
+  duration_ms: 0.565196
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 6
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 58.970252
+
+VERDE: exit 0, 0.09s
+TAP version 13
+# Subtest: acepta EPC hexadecimal
+ok 1 - acepta EPC hexadecimal
+  ---
+  duration_ms: 1.012417
+  type: 'test'
+  ...
+# Subtest: rechaza EPC vacío
+ok 2 - rechaza EPC vacío
+  ---
+  duration_ms: 0.201658
+  type: 'test'
+  ...
+# Subtest: rechaza caracteres no hexadecimales
+ok 3 - rechaza caracteres no hexadecimales
+  ---
+  duration_ms: 0.734967
+  type: 'test'
+  ...
+# Subtest: acepta instante ISO UTC
+ok 4 - acepta instante ISO UTC
+  ---
+  duration_ms: 0.731742
+  type: 'test'
+  ...
+# Subtest: acepta identificador de lector
+ok 5 - acepta identificador de lector
+  ---
+  duration_ms: 0.945137
+  type: 'test'
+  ...
+# Subtest: rechaza identificador vacío
+ok 6 - rechaza identificador vacío
+  ---
+  duration_ms: 0.156892
+  type: 'test'
+  ...
+# Subtest: rechaza espacios y tipos no textuales
+ok 7 - rechaza espacios y tipos no textuales
+  ---
+  duration_ms: 0.808746
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 62.608167
+
+REFACTOR: exit 0, 0.085s
+--- verde
++++ refactor
+@@ -1,7 +1,8 @@
+ 'use strict';
+ 
+ function validarFecha(valor) {
+-  return true;
++  const fechaAceptada = true;
++  return fechaAceptada;
+ }
+ 
+ module.exports = { validarFecha };
+
+TAP version 13
+# Subtest: acepta EPC hexadecimal
+ok 1 - acepta EPC hexadecimal
+  ---
+  duration_ms: 0.736459
+  type: 'test'
+  ...
+# Subtest: rechaza EPC vacío
+ok 2 - rechaza EPC vacío
+  ---
+  duration_ms: 0.144113
+  type: 'test'
+  ...
+# Subtest: rechaza caracteres no hexadecimales
+ok 3 - rechaza caracteres no hexadecimales
+  ---
+  duration_ms: 0.616191
+  type: 'test'
+  ...
+# Subtest: acepta instante ISO UTC
+ok 4 - acepta instante ISO UTC
+  ---
+  duration_ms: 0.657682
+  type: 'test'
+  ...
+# Subtest: acepta identificador de lector
+ok 5 - acepta identificador de lector
+  ---
+  duration_ms: 0.63571
+  type: 'test'
+  ...
+# Subtest: rechaza identificador vacío
+ok 6 - rechaza identificador vacío
+  ---
+  duration_ms: 0.10775
+  type: 'test'
+  ...
+# Subtest: rechaza espacios y tipos no textuales
+ok 7 - rechaza espacios y tipos no textuales
+  ---
+  duration_ms: 0.553048
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 55.851731
